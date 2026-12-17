@@ -22,7 +22,7 @@ steps {
 
 echo 'Running test.py...'
 
-bat '"C:\Users\cshiv\AppData\Local\Programs\Python\Python314\python.exe" python test.py'
+bat 'python "C:\Users\cshiv\AppData\Local\Programs\Python\Python314\python.exe" python test.py'
 
 }
 
