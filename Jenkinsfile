@@ -1,61 +1,38 @@
+
 pipeline {
+    agent any
 
-agent any
+    stages {
 
-stages {
+        stage('Checkout Source Code') {
+            steps {
+                echo 'Pulling code from Git repository...'
+                checkout scm
+            }
+        }
 
-stage('Checkout Source Code') {
+        stage('Build & Execute Script') {
+            steps {
+                echo 'Running test.py...'
+                bat '"C:\\Users\\cshiv\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" test.py'
+            }
+        }
 
-steps {
+        stage('Code Stability Check') {
+            steps {
+                echo 'Verifying pipeline execution...'
+                bat 'echo Python script executed successfully!'
+            }
+        }
+    }
 
-echo 'Pulling code from Git repository...'
+    post {
+        success {
+            echo 'SUCCESS: CI Pipeline completed successfully!'
+        }
 
-checkout scm
-
-}
-
-}
-
-stage('Build & Execute Script') {
-
-steps {
-
-echo 'Running test.py...'
-
-bat 'python "C:\Users\cshiv\AppData\Local\Programs\Python\Python314\python.exe" test.py'
-
-}
-
-}
-
-stage('Code Stability Check') {
-
-steps {
-
-echo 'Verifying pipeline execution...'
-
-bat 'echo "Python script executed successfully!"'
-
-}
-
-}
-
-}
-
-post {
-
-success {
-
-echo 'SUCCESS: CI Pipeline completed successfully!'
-
-}
-
-failure {
-
-echo 'FAILURE: Pipeline failed. Check build logs.'
-
-}
-
-}
-
+        failure {
+            echo 'FAILURE: Pipeline failed. Check build logs.'
+        }
+    }
 }
