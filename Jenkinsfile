@@ -20,9 +20,9 @@ stage('Build & Execute Script') {
 
 steps {
 
-echo 'Running first.py...'
+echo 'Running test.py...'
 
-bat 'python first.py'
+bat 'python test.py'
 
 }
 
