@@ -14,7 +14,7 @@ pipeline {
         stage('Build & Execute Script') {
             steps {
                 echo 'Running test.py...'
-                bat '"C:\\Users\\cshiv\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" test.py'
+                bat 'python test.py'
             }
         }
 
